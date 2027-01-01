@@ -10,7 +10,6 @@ import {
   Help,
 } from './components/Sections.jsx'
 
-import { PRODUCTS } from './data/products.js'
 import { BIO } from './data/config.js'
 import { isOpen } from './utils.js'
 
@@ -28,12 +27,7 @@ function Clouds() {
 export default function App() {
   const [entered, setEntered] = useState(false)
   const [now, setNow] = useState(() => new Date())
-
-  const [choice, setChoice] = useState({
-    product: PRODUCTS[0],
-    pi: 0,
-    oi: 0,
-  })
+  const [choice, setChoice] = useState(null)
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -45,52 +39,38 @@ export default function App() {
 
   const buy = (selectedProduct) => {
     setChoice(selectedProduct)
-
-    requestAnimationFrame(() => {
-      document
-        .getElementById('checkout')
-        ?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        })
-    })
   }
 
   const open = isOpen(now)
+
+  useEffect(() => {
+    document.body.style.overflow = choice ? 'hidden' : ''
+
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [choice])
 
   if (!entered) {
     return (
       <main className="welcome">
         <Clouds />
-
         <div className="hello">
-          <p className="welcome-label">
-            PREMIUM DIGITAL SERVICES
-          </p>
-
+          <p className="welcome-label">PREMIUM DIGITAL SERVICES</p>
           <h1>Kedai Salma</h1>
-
           <p className="welcome-tagline">
             Halo, welcome to Kedainya Salma!
           </p>
-
           <p className="welcome-description">
             Trusted since 2023, bergaransi, dan fast process.
             Yuk, jajan di sini!
           </p>
-
-          <button
-            onClick={() => {
-              setEntered(true)
-              window.scrollTo({
-                top: 0,
-                behavior: 'smooth',
-              })
-            }}
-          >
+          <button onClick={() => {
+            setEntered(true)
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}>
             Buka Kedai
           </button>
-
           <p className="welcome-footer">
             Thank you for visiting Kedai Salma.
           </p>
@@ -107,8 +87,6 @@ export default function App() {
         {[
           ['profil', 'Profil'],
           ['katalog', 'Katalog'],
-          ['checkout', 'Checkout'],
-          ['pembayaran', 'Pembayaran'],
           ['testimoni', 'Testimoni'],
           ['loyalty', 'Loyalty'],
           ['bantuan', 'Bantuan'],
@@ -128,28 +106,18 @@ export default function App() {
 
         <div className="ava">
           <i className="cloud mini" />
-
-          <Img
-            file="avaama.png"
-            alt="Foto profil Kedai Salma"
-          />
+          <Img file="avaama.png" alt="Foto profil Kedai Salma" />
         </div>
 
         <h1>Kedai Salma</h1>
-
         <p className="bio">{BIO}</p>
 
-        <p
-          className={`status ${open ? 'open' : 'closed'}`}
-          role="status"
-        >
+        <p className={`status ${open ? 'open' : 'closed'}`} role="status">
           {open ? 'OPEN' : 'CLOSED'} · 07.00–22.00 WIB
         </p>
 
         {!open && (
-          <p>
-            We will be available again at 07.00 WIB.
-          </p>
+          <p>We will be available again at 07.00 WIB.</p>
         )}
       </header>
 
@@ -162,14 +130,10 @@ export default function App() {
       />
 
       <Testimonials />
-
       <Loyalty />
-
       <Help />
 
-      <footer>
-        Kedai Salma © 2027
-      </footer>
+      <footer>Kedai Salma © 2027</footer>
     </div>
   )
 }
