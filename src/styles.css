@@ -27,13 +27,15 @@ body {
   margin: 0;
   min-width: 320px;
   color: var(--ink);
-  background-color: #edf5fc;
+  background-color: #dceeff;
   background-image: repeating-linear-gradient(
     90deg,
-    #d9eafa 0px,
-    #d9eafa 2px,
-    #edf5fc 2px,
-    #edf5fc 42px
+    transparent 0px,
+    transparent 17px,
+    #ffffff 17px,
+    #ffffff 18px,
+    transparent 18px,
+    transparent 36px
   );
   padding-bottom: 100px;
 }
@@ -124,19 +126,13 @@ header {
 .sky {
   position: fixed;
   inset: 0;
-  pointer-events: none;
+  pointer-events: none !important;
   overflow: hidden;
   z-index: 0;
 }
 
 .page,
 .welcome {
-  position: relative;
-  z-index: 1;
-}
-
-.page > *:not(.sky),
-.welcome > *:not(.sky) {
   position: relative;
   z-index: 1;
 }
@@ -149,6 +145,7 @@ header {
   background: #fff;
   opacity: .85;
   filter: drop-shadow(0 3px 5px #8baecc20);
+  pointer-events: none;
 }
 
 .cloud::before,
@@ -333,8 +330,8 @@ header {
 /* Navigasi bawah */
 
 .bottom-nav {
-  position: fixed;
-  z-index: 20;
+  position: fixed !important;
+  z-index: 100;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
@@ -498,6 +495,9 @@ header {
   width: 100%;
   padding: 10px 6px;
   font-size: 12px;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
 }
 
 .warranty-note {
