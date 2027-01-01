@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { PAYMENTS, VOUCHER_DISCOUNT } from '../data/config.js'
-import { rupiah, voucherError, isOpen, orderId, tanggal, waLink, asset } from '../utils.js'
+import {
+  rupiah, voucherError, isOpen, orderId, tanggal,
+  waLink, asset, getDailyVoucher
+} from '../utils.js'
 import Img from './Img.jsx'
 
 const EMPTY = { nama: '', device: '', domisili: '', catatan: '', email: '' }
@@ -23,8 +26,10 @@ export default function Checkout({ choice, setChoice, now }) {
   const [copied, setCopied] = useState('')
   const [zoom, setZoom] = useState(false)
 
+  const product = choice?.product
+
   useEffect(() => {
-    if (!choice) return
+    if (!product) return
     setData(EMPTY)
     setQty(1)
     setPay('')
@@ -34,14 +39,15 @@ export default function Checkout({ choice, setChoice, now }) {
     setError('')
     setCopied('')
     setZoom(false)
-  }, [choice])
+  }, [product])
 
   if (!choice) return null
 
-  const { product, pi, oi } = choice
+  const { pi, oi } = choice
   const plan = product.plans[pi]
   const opt = plan.options[oi]
   const open = isOpen(now)
+  const dailyVoucher = getDailyVoucher(now)
   const active = Boolean(applied && !voucherError(applied, opt.voucher, now))
   const subtotal = opt.price * qty
   const discount = active ? VOUCHER_DISCOUNT : 0
@@ -49,13 +55,23 @@ export default function Checkout({ choice, setChoice, now }) {
   const method = PAYMENTS.find((x) => x.id === pay)
 
   const set = (k) => (e) =>
-    setData({ ...data, [k]: e.target.value })
+    setData((old) => ({ ...old, [k]: e.target.value }))
 
   const apply = () => {
     const c = code.trim().toUpperCase()
     const err = voucherError(c, opt.voucher, now)
     setApplied(err ? '' : c)
     setMsg(err || `Voucher dipakai, potongan ${rupiah(VOUCHER_DISCOUNT)}.`)
+  }
+
+  const copyVoucher = async () => {
+    if (!dailyVoucher) return
+    try {
+      await navigator.clipboard.writeText(dailyVoucher.code)
+      setCopied('voucher')
+    } catch {
+      setCopied('voucher-failed')
+    }
   }
 
   const copy = async () => {
@@ -72,8 +88,10 @@ export default function Checkout({ choice, setChoice, now }) {
       return setError('Kedai sedang tutup. Order bisa dilakukan pukul 07.00–22.00 WIB.')
     }
 
-    const required = ['nama', 'device', 'domisili',
-      ...(product.needsEmail ? ['email'] : [])]
+    const required = [
+      'nama', 'device', 'domisili',
+      ...(product.needsEmail ? ['email'] : [])
+    ]
 
     if (required.some((k) => !data[k].trim())) {
       return setError('Lengkapi semua data yang wajib diisi.')
@@ -145,11 +163,15 @@ export default function Checkout({ choice, setChoice, now }) {
               <strong>{product.name}</strong>
             </div>
 
+            <p className="warranty-note">
+              Wajib kirim screenshot bukti login setelah berhasil masuk.
+              Tidak ada screenshot bukti login = tidak ada garansi.
+            </p>
+
             <label>Paket
-              <select value={pi}
-                onChange={(e) => {
-                  setChoice({ product, pi: +e.target.value, oi: 0 })
-                }}>
+              <select value={pi} onChange={(e) =>
+                setChoice({ product, pi: +e.target.value, oi: 0 })
+              }>
                 {product.plans.map((x, i) =>
                   <option key={x.name} value={i}>{x.name}</option>
                 )}
@@ -157,8 +179,9 @@ export default function Checkout({ choice, setChoice, now }) {
             </label>
 
             <label>Durasi
-              <select value={oi}
-                onChange={(e) => setChoice({ product, pi, oi: +e.target.value })}>
+              <select value={oi} onChange={(e) =>
+                setChoice({ product, pi, oi: +e.target.value })
+              }>
                 {plan.options.map((x, i) =>
                   <option key={x.duration} value={i}>{x.duration}</option>
                 )}
@@ -174,6 +197,20 @@ export default function Checkout({ choice, setChoice, now }) {
               <p>Harga satuan <strong>{rupiah(opt.price)}</strong></p>
               <p>Subtotal <strong>{rupiah(subtotal)}</strong></p>
             </div>
+
+            {dailyVoucher && (
+              <div className="voucher-reminder">
+                <span>Voucher hari {dailyVoucher.day}</span>
+                <strong>{dailyVoucher.code}</strong>
+                <button type="button" onClick={copyVoucher}>
+                  {copied === 'voucher' ? 'Tersalin ♡' : 'Salin kode'}
+                </button>
+                {copied === 'voucher-failed' && (
+                  <small>Gagal menyalin. Kamu bisa salin kode secara manual.</small>
+                )}
+                {!opt.voucher && <small>Paket ini tidak termasuk paket promo.</small>}
+              </div>
+            )}
 
             {opt.voucher && (
               <div className="voucher-area">
@@ -261,4 +298,3 @@ export default function Checkout({ choice, setChoice, now }) {
     </>
   )
 }
-
