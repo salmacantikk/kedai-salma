@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { PRODUCTS } from '../data/products.js'
 import Img from './Img.jsx'
@@ -8,6 +7,10 @@ function Card({ product, onBuy }) {
     <article className="card">
       <Img file={product.image} alt={product.name} className="logo" />
       <h3>{product.name}</h3>
+      <p className="warranty-note">
+        Wajib kirim screenshot bukti login setelah berhasil masuk.
+        Tidak ada screenshot bukti login = tidak ada garansi.
+      </p>
       <button onClick={() => onBuy({ product, pi: 0, oi: 0 })}>
         Pilih paket
       </button>
@@ -25,7 +28,6 @@ export default function Catalog({ onBuy }) {
   return (
     <section id="katalog">
       <h2>Katalog aplikasi</h2>
-
       <input
         className="search"
         type="search"
@@ -34,17 +36,13 @@ export default function Catalog({ onBuy }) {
         value={q}
         onChange={(e) => setQ(e.target.value)}
       />
-
       <div className="grid">
         {list.map((p) => (
           <Card key={p.name} product={p} onBuy={onBuy} />
         ))}
       </div>
-
       {!list.length && (
-        <p className="panel">
-          Aplikasi tidak ditemukan. Coba nama lain.
-        </p>
+        <p className="panel">Aplikasi tidak ditemukan. Coba nama lain.</p>
       )}
     </section>
   )
