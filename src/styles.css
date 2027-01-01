@@ -1,3 +1,4 @@
+
 :root {
   font-family: Arial, sans-serif;
   color: #294766;
@@ -25,12 +26,15 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background-color: var(--pale);
+  color: var(--ink);
+  background-color: #edf5fc;
   background-image:
-    linear-gradient(90deg, #ffffff80 1px, transparent 1px),
-    linear-gradient(#ffffff80 1px, transparent 1px);
-  background-size: 24px 24px;
-  padding-bottom: 90px;
+    repeating-conic-gradient(
+      #d9eafa 0% 25%,
+      #f2f8ff 0% 50%
+    );
+  background-size: 48px 48px;
+  padding-bottom: 100px;
 }
 
 button,
@@ -43,7 +47,7 @@ textarea {
 button,
 .btn {
   border: 0;
-  border-radius: 12px;
+  border-radius: 13px;
   background: var(--blue);
   color: white;
   padding: 12px 18px;
@@ -71,7 +75,7 @@ select,
 textarea {
   width: 100%;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 11px;
   padding: 12px;
   color: var(--ink);
   background: white;
@@ -114,41 +118,36 @@ header {
   scroll-margin-top: 20px;
 }
 
-.page {
-  position: relative;
-  max-width: 900px;
-  margin: auto;
-  padding: 22px 16px 35px;
-}
-
-.panel {
-  background: #ffffffed;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 22px;
-  margin: 18px 0;
-  box-shadow: 0 5px 20px #2947660b;
-}
-
-.center {
-  text-align: center;
-}
+/* Latar dan awan */
 
 .sky {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: -1;
+  z-index: 0;
+}
+
+.page,
+.welcome {
+  position: relative;
+  z-index: 1;
+}
+
+.page > *:not(.sky),
+.welcome > *:not(.sky) {
+  position: relative;
+  z-index: 1;
 }
 
 .cloud {
   position: absolute;
-  width: 100px;
-  height: 32px;
+  width: 105px;
+  height: 34px;
   border-radius: 40px;
-  background: #ffffff9c;
-  opacity: .7;
+  background: #fff;
+  opacity: .85;
+  filter: drop-shadow(0 3px 5px #8baecc20);
 }
 
 .cloud::before,
@@ -160,23 +159,43 @@ header {
 }
 
 .cloud::before {
-  width: 40px;
-  height: 40px;
+  width: 43px;
+  height: 43px;
   left: 15px;
-  top: -17px;
+  top: -19px;
 }
 
 .cloud::after {
-  width: 50px;
-  height: 50px;
+  width: 53px;
+  height: 53px;
   right: 12px;
-  top: -24px;
+  top: -25px;
 }
 
-.c1 { top: 12%; left: -30px; }
-.c2 { top: 36%; right: -40px; transform: scale(.8); }
-.c3 { top: 68%; left: 5%; transform: scale(.6); }
-.c4 { top: 85%; right: 8%; transform: scale(.7); }
+.c1 {
+  top: 12%;
+  left: -30px;
+}
+
+.c2 {
+  top: 36%;
+  right: -40px;
+  transform: scale(.8);
+}
+
+.c3 {
+  top: 68%;
+  left: 5%;
+  transform: scale(.6);
+}
+
+.c4 {
+  top: 85%;
+  right: 8%;
+  transform: scale(.7);
+}
+
+/* Halaman pembuka */
 
 .welcome {
   min-height: 100svh;
@@ -184,18 +203,16 @@ header {
   place-items: center;
   padding: 24px;
   text-align: center;
-  position: relative;
   overflow: hidden;
 }
 
 .hello {
-  position: relative;
   width: min(100%, 470px);
   padding: 42px 25px;
   border: 1px solid var(--line);
   border-radius: 26px;
   background: #ffffffed;
-  box-shadow: 0 12px 40px #29476612;
+  box-shadow: 0 12px 40px #29476618;
 }
 
 .hello h1 {
@@ -222,6 +239,27 @@ header {
 .hello button {
   margin: 16px 0;
   min-width: 160px;
+}
+
+/* Konten utama */
+
+.page {
+  max-width: 900px;
+  margin: auto;
+  padding: 22px 16px 35px;
+}
+
+.panel {
+  background: #ffffffed;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  margin: 18px 0;
+  box-shadow: 0 5px 20px #29476610;
+}
+
+.center {
+  text-align: center;
 }
 
 /* Profil */
@@ -310,7 +348,7 @@ header {
   border: 1px solid var(--line);
   border-bottom: 0;
   border-radius: 17px 17px 0 0;
-  box-shadow: 0 -5px 22px #29476612;
+  box-shadow: 0 -5px 22px #29476615;
   backdrop-filter: blur(12px);
 }
 
@@ -342,7 +380,7 @@ header {
   color: var(--blue);
 }
 
-/* Promo */
+/* Promo voucher */
 
 .promo-banner {
   background: #ffffffed;
@@ -351,6 +389,7 @@ header {
   text-align: center;
   padding: 17px;
   margin: 18px 0;
+  box-shadow: 0 5px 18px #2947660b;
 }
 
 .promo-banner span,
@@ -439,7 +478,7 @@ header {
   padding: 13px;
   text-align: center;
   min-width: 0;
-  box-shadow: 0 4px 14px #2947660a;
+  box-shadow: 0 4px 14px #2947660d;
 }
 
 .card h3 {
@@ -746,6 +785,8 @@ fieldset legend {
   line-height: 1.6;
 }
 
+/* Loyalty dan footer */
+
 .loyalty {
   width: min(100%, 430px);
   height: auto;
@@ -771,6 +812,8 @@ footer {
   padding: 25px 10px 15px;
 }
 
+/* Tampilan tablet dan desktop */
+
 @media (min-width: 650px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -780,6 +823,8 @@ footer {
     height: 120px;
   }
 }
+
+/* Tampilan HP kecil */
 
 @media (max-width: 380px) {
   .bottom-nav a {
