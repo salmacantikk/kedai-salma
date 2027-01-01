@@ -27,7 +27,8 @@ function Clouds() {
 
 export default function App() {
   const [entered, setEntered] = useState(false)
-  const [now, setNow] = useState(new Date())
+  const [now, setNow] = useState(() => new Date())
+
   const [choice, setChoice] = useState({
     product: PRODUCTS[0],
     pi: 0,
@@ -45,11 +46,14 @@ export default function App() {
   const buy = (selectedProduct) => {
     setChoice(selectedProduct)
 
-    setTimeout(() => {
+    requestAnimationFrame(() => {
       document
         .getElementById('checkout')
-        ?.scrollIntoView({ behavior: 'smooth' })
-    }, 100)
+        ?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        })
+    })
   }
 
   const open = isOpen(now)
@@ -67,27 +71,24 @@ export default function App() {
           <h1>Kedai Salma</h1>
 
           <p className="welcome-tagline">
-            Your Destination for Premium Apps.
+            Halo, welcome to Kedainya Salma!
           </p>
 
           <p className="welcome-description">
-            Premium digital services, carefully selected
-            to make your everyday experience better.
+            Trusted since 2023, bergaransi, dan fast process.
+            Yuk, jajan di sini!
           </p>
-
-          <div className="welcome-features">
-            <span>Trusted Since 2023</span>
-            <span>Warranty on Every Order</span>
-            <span>Fast and Responsive Service</span>
-          </div>
 
           <button
             onClick={() => {
               setEntered(true)
-              window.scrollTo(0, 0)
+              window.scrollTo({
+                top: 0,
+                behavior: 'smooth',
+              })
             }}
           >
-            Explore Store
+            Buka Kedai
           </button>
 
           <p className="welcome-footer">
@@ -104,13 +105,13 @@ export default function App() {
 
       <nav>
         {[
-          ['profil', 'Profile'],
-          ['katalog', 'Catalog'],
+          ['profil', 'Profil'],
+          ['katalog', 'Katalog'],
           ['checkout', 'Checkout'],
-          ['pembayaran', 'Payment'],
-          ['testimoni', 'Testimonials'],
+          ['pembayaran', 'Pembayaran'],
+          ['testimoni', 'Testimoni'],
           ['loyalty', 'Loyalty'],
-          ['bantuan', 'Help'],
+          ['bantuan', 'Bantuan'],
         ].map(([id, label]) => (
           <a key={id} href={`#${id}`}>
             {label}
@@ -121,15 +122,16 @@ export default function App() {
       <header id="profil" className="panel profile">
         <Img
           file="headerama.png"
-          alt="Kedai Salma Header"
+          alt="Header Kedai Salma"
           className="banner"
         />
 
         <div className="ava">
           <i className="cloud mini" />
+
           <Img
             file="avaama.png"
-            alt="Kedai Salma Profile"
+            alt="Foto profil Kedai Salma"
           />
         </div>
 
@@ -145,7 +147,9 @@ export default function App() {
         </p>
 
         {!open && (
-          <p>We will be available again at 07.00 WIB.</p>
+          <p>
+            We will be available again at 07.00 WIB.
+          </p>
         )}
       </header>
 
@@ -158,10 +162,14 @@ export default function App() {
       />
 
       <Testimonials />
+
       <Loyalty />
+
       <Help />
 
-      <footer>Kedai Salma © 2027</footer>
+      <footer>
+        Kedai Salma © 2027
+      </footer>
     </div>
   )
 }
